@@ -79,18 +79,18 @@ export function CleanKlineChart({
 
     const chart = createChart(el, {
       layout: {
-        background: { type: ColorType.Solid, color: "#090d14" },
-        textColor: "#94a3b8",
+        background: { type: ColorType.Solid, color: "#141417" },
+        textColor: "#94909e",
         fontSize: 11,
       },
       grid: {
-        vertLines: { color: "rgba(31, 41, 55, 0.45)" },
-        horzLines: { color: "rgba(31, 41, 55, 0.45)" },
+        vertLines: { color: "rgba(47, 45, 56, 0.5)" },
+        horzLines: { color: "rgba(47, 45, 56, 0.5)" },
       },
       crosshair: { mode: 1 },
-      rightPriceScale: { borderColor: "#1f2937" },
+      rightPriceScale: { borderColor: "#2f2d38" },
       timeScale: {
-        borderColor: "#1f2937",
+        borderColor: "#2f2d38",
         timeVisible: true,
         secondsVisible: false,
       },
@@ -129,8 +129,8 @@ export function CleanKlineChart({
       width: el.clientWidth,
       height: el.clientHeight,
       layout: {
-        background: { type: ColorType.Solid, color: "#090d14" },
-        textColor: "#94a3b8",
+        background: { type: ColorType.Solid, color: "#141417" },
+        textColor: "#94909e",
         fontSize: 11,
       },
       localization: {
@@ -140,13 +140,13 @@ export function CleanKlineChart({
         },
       },
       grid: {
-        vertLines: { color: "rgba(31, 41, 55, 0.45)" },
-        horzLines: { color: "rgba(31, 41, 55, 0.45)" },
+        vertLines: { color: "rgba(47, 45, 56, 0.5)" },
+        horzLines: { color: "rgba(47, 45, 56, 0.5)" },
       },
       crosshair: { mode: 1 },
-      rightPriceScale: { borderColor: "#1f2937" },
+      rightPriceScale: { borderColor: "#2f2d38" },
       timeScale: {
-        borderColor: "#1f2937",
+        borderColor: "#2f2d38",
         timeVisible: data.timeframe !== "1D",
         secondsVisible: false,
         tickMarkFormatter: (ts: number) => {
@@ -442,7 +442,7 @@ export function CleanKlineChart({
             </span>
           )}
         </div>
-        <div style={{ color: "#64748b", fontSize: "11px" }}>
+        <div style={{ color: "var(--subtle)", fontSize: "11px" }}>
           源: {data?.source?.toUpperCase() ?? "—"} · 美东时间 (ET)
         </div>
       </div>

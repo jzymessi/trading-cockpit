@@ -207,7 +207,7 @@ export function StopMonitorCard({
           justifyContent: "space-between",
           alignItems: "center",
           fontSize: 11,
-          color: "#94a3b8",
+          color: "var(--muted)",
           marginBottom: 6,
           gap: 6,
           flexWrap: "wrap",
@@ -246,14 +246,14 @@ export function StopMonitorCard({
       </div>
 
       {cfg?.gist_id && (
-        <div style={{ fontSize: 10.5, color: "#64748b", marginBottom: 4 }}>
+        <div style={{ fontSize: 10.5, color: "var(--subtle)", marginBottom: 4 }}>
           远端 Gist: <code>{cfg.gist_id}</code>
           {cfg.gist_last_sync_at ? ` · 上次同步 ${cfg.gist_last_sync_at}` : ""}
         </div>
       )}
 
       {statusMsg && (
-        <div style={{ fontSize: 11, color: "#38bdf8", marginBottom: 6 }}>{statusMsg}</div>
+        <div style={{ fontSize: 11, color: "var(--accent)", marginBottom: 6 }}>{statusMsg}</div>
       )}
 
       {/* Bark 配置折叠区 */}
@@ -262,8 +262,8 @@ export function StopMonitorCard({
           style={{
             padding: 8,
             borderRadius: 6,
-            background: "rgba(15, 23, 42, 0.7)",
-            border: "1px solid #1e293b",
+            background: "var(--input-bg)",
+            border: "1px solid var(--border)",
             marginBottom: 8,
           }}
         >
@@ -287,9 +287,9 @@ export function StopMonitorCard({
                   setBarkLevel(e.target.value as "active" | "timeSensitive" | "critical")
                 }
                 style={{
-                  background: "#0f172a",
-                  color: "#e2e8f0",
-                  border: "1px solid #334155",
+                  background: "var(--input-bg)",
+                  color: "var(--text)",
+                  border: "1px solid var(--border-strong)",
                   borderRadius: 4,
                   padding: "4px 6px",
                   fontSize: 11.5,
@@ -346,8 +346,8 @@ export function StopMonitorCard({
           style={{
             padding: 8,
             borderRadius: 6,
-            background: "rgba(15, 23, 42, 0.7)",
-            border: "1px solid #1e293b",
+            background: "var(--input-bg)",
+            border: "1px solid var(--border)",
             marginBottom: 8,
           }}
         >
@@ -365,9 +365,9 @@ export function StopMonitorCard({
                 value={ruleSide}
                 onChange={(e) => setRuleSide(e.target.value as "LONG" | "SHORT")}
                 style={{
-                  background: "#0f172a",
-                  color: "#e2e8f0",
-                  border: "1px solid #334155",
+                  background: "var(--input-bg)",
+                  color: "var(--text)",
+                  border: "1px solid var(--border-strong)",
                   borderRadius: 4,
                   padding: "4px 6px",
                   fontSize: 11.5,
@@ -383,9 +383,9 @@ export function StopMonitorCard({
                 value={ruleMode}
                 onChange={(e) => setRuleMode(e.target.value as StopRuleMode)}
                 style={{
-                  background: "#0f172a",
-                  color: "#e2e8f0",
-                  border: "1px solid #334155",
+                  background: "var(--input-bg)",
+                  color: "var(--text)",
+                  border: "1px solid var(--border-strong)",
                   borderRadius: 4,
                   padding: "4px 6px",
                   fontSize: 11.5,
@@ -457,7 +457,7 @@ export function StopMonitorCard({
               >
                 <td>
                   <strong>{it.symbol}</strong>
-                  <div style={{ fontSize: 10, color: "#64748b" }}>
+                  <div style={{ fontSize: 10, color: "var(--subtle)" }}>
                     {it.source === "ib_auto" ? "IB托管" : "手动"}
                     {it.mode === "TRAILING_PCT" && it.trail_value ? ` -${it.trail_value}%` : ""}
                     {it.mode === "TRAILING_AMT" && it.trail_value ? ` -$${it.trail_value}` : ""}
@@ -519,7 +519,7 @@ export function StopMonitorCard({
           </tbody>
         </table>
       ) : (
-        <div style={{ color: "#64748b", fontSize: 11.5 }}>
+        <div style={{ color: "var(--subtle)", fontSize: 11.5 }}>
           连接 TWS 后自动接管 IB 移动止损挂单；未连 TWS 时点右上角「+ 规则」即可 24h 盯盘发 Bark。
         </div>
       )}

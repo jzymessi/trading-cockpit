@@ -9,7 +9,7 @@ export function MarketPulseBar({ pulse, onSelectSymbol }: MarketPulseBarProps) {
   if (!pulse) {
     return (
       <footer className="pulse-bar">
-        <span style={{ color: "#64748b" }}>盘面脉搏加载中…</span>
+        <span style={{ color: "var(--subtle)" }}>盘面脉搏加载中…</span>
       </footer>
     );
   }
@@ -57,7 +57,7 @@ export function MarketPulseBar({ pulse, onSelectSymbol }: MarketPulseBarProps) {
         <span className="pulse-sep">|</span>
 
         <span>
-          VIX <strong style={{ color: "#38bdf8" }}>{pulse.vix?.toFixed(1) ?? "—"}</strong>
+          VIX <strong style={{ color: "var(--accent)" }}>{pulse.vix?.toFixed(1) ?? "—"}</strong>
         </span>
 
         <span className="pulse-sep">|</span>

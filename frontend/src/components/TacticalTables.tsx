@@ -579,7 +579,7 @@ export function TacticalTables({
                 <span>
                   1D 波段策略对比 & 雷达
                   {swingScannedAt && (
-                    <small style={{ color: "#64748b", marginLeft: 6, fontWeight: 400 }}>
+                    <small style={{ color: "var(--subtle)", marginLeft: 6, fontWeight: 400 }}>
                       {swingScannedAt}
                     </small>
                   )}
@@ -624,10 +624,10 @@ export function TacticalTables({
                         fontWeight: active ? 600 : 400,
                         borderRadius: 5,
                         border: active
-                          ? "1px solid rgba(56, 189, 248, 0.7)"
-                          : "1px solid rgba(148, 163, 184, 0.2)",
-                        background: active ? "rgba(14, 165, 233, 0.2)" : "rgba(15, 23, 42, 0.55)",
-                        color: active ? "#e0f2fe" : "#94a3b8",
+                          ? "1px solid var(--accent-border)"
+                          : "1px solid var(--border)",
+                        background: active ? "var(--accent-soft)" : "var(--input-bg)",
+                        color: active ? "var(--accent-text)" : "var(--muted)",
                         cursor: "pointer",
                       }}
                       title={opt.desc}
@@ -688,7 +688,7 @@ export function TacticalTables({
                                     : `待${it.side === "SHORT" ? "空" : "买"}·${formatSetupLabel(it.setup)}`}
                                 </span>
                               ) : (
-                                <span style={{ color: "#64748b" }}>—</span>
+                                <span style={{ color: "var(--subtle)" }}>—</span>
                               )}
                             </td>
                             <td>
@@ -710,9 +710,9 @@ export function TacticalTables({
                         marginTop: 6,
                         padding: "5px 8px",
                         borderRadius: 4,
-                        background: "rgba(30, 41, 59, 0.55)",
+                        background: "var(--input-bg)",
                         fontSize: 11,
-                        color: "#cbd5e1",
+                        color: "var(--text-secondary)",
                       }}
                     >
                       <strong>{activeSwingItem.symbol}</strong>：{activeSwingItem.action_hint}
@@ -720,9 +720,9 @@ export function TacticalTables({
                   )}
                 </>
               ) : (
-                <div style={{ color: "#64748b", fontSize: 11.5 }}>正在扫描波段自选池日线…</div>
+                <div style={{ color: "var(--subtle)", fontSize: 11.5 }}>正在扫描波段自选池日线…</div>
               )}
-              <div style={{ color: "#64748b", fontSize: 10.5, marginTop: 6 }}>
+              <div style={{ color: "var(--subtle)", fontSize: 10.5, marginTop: 6 }}>
                 {SWING_STRATEGY_OPTIONS.find((o) => o.id === swingStrategy)?.desc}
               </div>
             </div>
@@ -779,7 +779,7 @@ export function TacticalTables({
                   </div>
                 </div>
               ) : (
-                <div style={{ color: "#64748b", fontSize: 11 }}>请输入有效的入场价与不同止损价</div>
+                <div style={{ color: "var(--subtle)", fontSize: 11 }}>请输入有效的入场价与不同止损价</div>
               )}
             </div>
 
@@ -787,7 +787,7 @@ export function TacticalTables({
             <div className="card">
               <div className="card-title">
                 <span>{symbol} 策略信号进出场明细 ({currentTrades.length})</span>
-                <small style={{ color: "#64748b", fontWeight: 400 }}>主图绿/橙连线对应</small>
+                <small style={{ color: "var(--subtle)", fontWeight: 400 }}>主图绿/橙连线对应</small>
               </div>
               {currentTrades.length > 0 ? (
                 <table className="data-table">
@@ -811,7 +811,7 @@ export function TacticalTables({
                           </span>
                         </td>
                         <td>${tr.entry_price.toFixed(2)}</td>
-                        <td style={{ color: "#94a3b8" }}>${tr.initial_stop.toFixed(2)}</td>
+                        <td style={{ color: "var(--muted)" }}>${tr.initial_stop.toFixed(2)}</td>
                         <td>
                           ${tr.exit_price.toFixed(2)}
                           {tr.status === "OPEN" ? " (持)" : ""}
@@ -827,7 +827,7 @@ export function TacticalTables({
                   </tbody>
                 </table>
               ) : (
-                <div style={{ color: "#64748b", fontSize: 11.5 }}>
+                <div style={{ color: "var(--subtle)", fontSize: 11.5 }}>
                   当前周期窗口内暂无已触发的策略信号
                 </div>
               )}
@@ -899,7 +899,7 @@ export function TacticalTables({
                   </div>
                 </>
               ) : (
-                <div style={{ color: "#64748b" }}>正在扫描 8+1 白名单日线…</div>
+                <div style={{ color: "var(--subtle)" }}>正在扫描 8+1 白名单日线…</div>
               )}
             </div>
 
@@ -963,7 +963,7 @@ export function TacticalTables({
               <div className="card">
                 <div className="card-title">
                   <span>8+1 白名单（点行切 1D+SMA）</span>
-                  <span style={{ fontSize: 10.5, color: "#64748b" }}>
+                  <span style={{ fontSize: 10.5, color: "var(--subtle)" }}>
                     {longterm.universe_updated_at ? `更新 ${longterm.universe_updated_at}` : "QQQ前8+TSM"}
                   </span>
                 </div>

@@ -277,7 +277,7 @@ export function LongtermDashboardModal({
         )}
 
         {!longterm ? (
-          <div style={{ padding: 28, textAlign: "center", color: "#94a3b8" }}>
+          <div style={{ padding: 28, textAlign: "center", color: "var(--muted)" }}>
             正在加载 8+1 白名单日线数据…
           </div>
         ) : (
