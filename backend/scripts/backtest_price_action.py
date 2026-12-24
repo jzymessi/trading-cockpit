@@ -1,8 +1,7 @@
 """价格行为双模型（模型① 顺势回踩强K反包 vs 模型② 关键位假突破收回）IBKR 真实历史数据回测脚本。
 
 用法：
-    /Users/leo/project/trading-cockpit/backend/.venv/bin/python \
-        /Users/leo/project/trading-cockpit/backend/scripts/backtest_price_action.py
+    ./backend/.venv/bin/python backend/scripts/backtest_price_action.py
 """
 
 from __future__ import annotations
