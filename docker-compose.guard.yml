@@ -1,0 +1,17 @@
+services:
+  stop-guard:
+    container_name: trading-cockpit-stop-guard
+    build:
+      context: .
+      dockerfile: Dockerfile.guard
+      args:
+        # 如在绿联 NAS 构建时 pip 下载慢，可改为清华源：https://pypi.tuna.tsinghua.edu.cn/simple
+        PIP_INDEX_URL: https://pypi.org/simple
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    environment:
+      - TZ=Asia/Shanghai
+      - COCKPIT_DATA_DIR=/app/data
+    volumes:
+      - ./data:/app/data

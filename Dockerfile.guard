@@ -1,0 +1,21 @@
+# 绿联 NAS / 通用 Linux 24h 移动止损监护轻量镜像（零 TWS 依赖、纯只读）
+FROM docker.1ms.run/library/python:3.12-slim
+
+ENV PYTHONUNBUFFERED=1 \
+    TZ=Asia/Shanghai \
+    COCKPIT_DATA_DIR=/app/data
+
+WORKDIR /app/backend
+
+# 仅安装无头监护所需的 3 个轻量依赖（如需国内加速可传 PIP_INDEX_URL）
+ARG PIP_INDEX_URL=https://pypi.org/simple
+RUN pip install --no-cache-dir -i "${PIP_INDEX_URL}" \
+    "pydantic>=2.9.0" \
+    "python-dotenv>=1.0.0" \
+    "longbridge>=5.0.0"
+
+COPY backend/cockpit /app/backend/cockpit
+
+RUN mkdir -p /app/data
+
+CMD ["python", "-m", "cockpit.services.stop_monitor"]
